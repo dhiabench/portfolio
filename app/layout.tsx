@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,43 +7,33 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const siteUrl = "https://dhiabench.github.io/portfolio/";
+const title = "Dhia Ben Cheikh | Analytics Engineer";
+const description =
+  "Analytics Engineer in Tunis with 5 years of experience in public data: Python and SQL pipelines, data modeling and dashboards.";
+const preview = {
+  url: `${siteUrl}link-preview.png`,
+  width: 1200,
+  height: 630,
+  alt: "Dhia Ben Cheikh, Analytics Engineer",
+};
 
 export const metadata: Metadata = {
-  title: "Dhia Ben Cheikh | Data Engineer & BI Analyst",
-  description:
-    "Portfolio of Dhia Ben Cheikh, a data engineer and BI analyst focused on ETL, BI reporting, analytics, and GenAI-powered workflows.",
-  keywords: [
-    "Dhia Ben Cheikh",
-    "Data Engineer",
-    "BI Analyst",
-    "ETL",
-    "Power BI",
-    "Python",
-    "GenAI",
-    "Tunisia",
-  ],
-  openGraph: {
-    title: "Dhia Ben Cheikh | Data Engineer & BI Analyst",
-    description:
-      "Portfolio of Dhia Ben Cheikh, a data engineer and BI analyst focused on ETL, BI reporting, analytics, and GenAI-powered workflows.",
-    type: "website",
-  },
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: { canonical: siteUrl },
+  openGraph: { title, description, url: siteUrl, type: "website", images: [preview] },
+  twitter: { card: "summary_large_image", title, description, images: [preview] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={geistSans.variable}
     >
-      <body className="min-h-full bg-slate-950 text-slate-100">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

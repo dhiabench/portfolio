@@ -1,528 +1,318 @@
 export type Locale = "en" | "fr";
-
-export type ContactInfo = {
-  email: string;
-  phone: string;
-  linkedin: string;
-  location: string;
-};
-
-export type ExperienceItem = {
-  title: string;
-  company: string;
-  period: string;
-  location: string;
-  summary: string[];
-  technologies: string[];
-};
-
-export type ProjectItem = {
-  name: string;
-  context: string;
-  description: string;
-  highlights: string[];
-  technologies: string[];
-  category?: string;
-  liveUrl?: string;
-  sourceUrl?: string;
-  repoUrl?: string;
-  image?: string;
-  assetKey?: string;
-};
-
-export type SkillGroup = {
-  label: string;
-  items: string[];
-};
-
-export type EducationItem = {
-  degree: string;
-  institution: string;
-  period: string;
-  note?: string;
-};
-
-export type CertificationItem = {
-  name: string;
-  issuer: string;
-  year: string;
-};
-
-export type LanguageItem = {
-  language: string;
-  level: string;
-};
-
-export type LocaleContent = {
-  nav: { about: string; experience: string; projects: string; skills: string; education: string; contact: string; resume: string; };
-  hero: {
-    eyebrow: string;
-    name: string;
-    title: string;
-    description: string;
-    primaryCta: string;
-    secondaryCta: string;
-    resumeLabel: string;
-  };
-  about: {
-    title: string;
-    intro: string;
-    bullets: string[];
-  };
-  dataPerspective: {
-    title: string;
-    intro: string;
-    steps: { label: string; detail: string }[];
-  };
-  experienceTitle: string;
-  experience: ExperienceItem[];
-  projectsTitle: string;
-  projects: ProjectItem[];
-  skillsTitle: string;
-  skills: SkillGroup[];
-  educationTitle: string;
-  education: EducationItem[];
-  certificationsTitle: string;
-  certifications: CertificationItem[];
-  languagesTitle: string;
-  languages: LanguageItem[];
-  contactTitle: string;
-  contact: {
-    heading: string;
-    description: string;
-    email: string;
-    phone: string;
-    linkedin: string;
-    location: string;
-  };
-};
-
-export const contactInfo: ContactInfo = {
-  email: "dhia.bencheikh@esprit.tn",
-  phone: "+216 52 268 826",
-  linkedin: "https://www.linkedin.com/in/dhiabencheikh",
-  location: "Tunis / Ariana, Tunisia",
-};
-
 export const locales: Locale[] = ["en", "fr"];
 
-export const portfolioContent: Record<Locale, LocaleContent> = {
-  en: {
-    nav: { about: "About", experience: "Experience", projects: "Projects", skills: "Skills", education: "Education", contact: "Contact", resume: "Resume" },
-    hero: {
-      eyebrow: "Data Engineer & BI Analyst | GenAI",
-      name: "Dhia Ben Cheikh",
-      title: "Turning data into operational insight and decision-ready systems.",
-      description: "I design data pipelines, BI dashboards, and AI-assisted workflows that help organizations transform raw information into usable decisions.",
-      primaryCta: "Contact me",
-      secondaryCta: "View projects",
-      resumeLabel: "Download CV",
-    },
-    about: {
-      title: "About",
-      intro: "I am a data engineer and BI analyst with 5 years of experience building analytical systems for institutions, public-sector initiatives, and digital projects. My work spans ETL automation, multi-source data analysis, dashboarding, and AI-powered process support.",
-      bullets: [
-        "Advanced in Python, SQL, and data pipeline automation for reporting and operational analysis.",
-        "Experienced in building dashboards and analytical visualizations that support both technical and non-technical stakeholders.",
-        "Focused on data quality, process clarity, and turning fragmented information into usable insight.",
-      ],
-    },
-    dataPerspective: {
-      title: "Data perspective",
-      intro: "My work follows a repeatable path: make complex information legible, build the systems that keep it reliable, then deliver an interface people can act on.",
-      steps: [
-        { label: "Collect", detail: "Bring together public, multi-source, and operational data." },
-        { label: "Understand", detail: "Use analysis, KPIs, and accessibility criteria to find what matters." },
-        { label: "Model", detail: "Shape data into pipelines, structures, and decision-ready views." },
-        { label: "Build", detail: "Turn the model into dashboards, reports, and intelligent workflows." },
-        { label: "Deliver", detail: "Make the result useful for institutions, experts, and citizens." },
-      ],
-    },
-    experienceTitle: "Experience",
-    experience: [
-      {
-        title: "Data Analyst (BI Analyst)",
-        company: "Idaraty",
-        period: "September 2021 — Present",
-        location: "Tunis / Ariana, Tunisia",
-        summary: [
-          "Automated data pipelines and reporting processes with Python and SQL to reduce turnaround time for institutional reporting.",
-          "Analyzed public-sector and institutional datasets and shaped KPI dashboards, charts, and infographics for communication and decision support.",
-          "Collaborated with the Access to Information Authority to structure their first digital annual report and prepare the official presentation materials.",
-          "Co-led a data visualization workshop with the Institute of Press and Information Sciences (IPSI) to support practical data interpretation training.",
-        ],
-        technologies: ["Python", "SQL", "Power BI", "ETL", "Data Visualization", "KPI Design"],
-      },
-      {
-        title: "AI Engineer",
-        company: "Freelance",
-        period: "April 2026 — May 2026",
-        location: "Remote",
-        summary: [
-          "Developed a conversational AI agent for delivery drivers through Telegram to support route optimization and real-time delivery assistance.",
-          "Integrated external signals such as weather, traffic, road incidents, and roadblocks into the decision workflow.",
-          "Helped improve route decisions and operational efficiency through context-aware intelligent workflows.",
-        ],
-        technologies: ["OpenClaw", "Python", "Telegram Bot", "GenAI", "Prompt Engineering", "Geolocation"],
-      },
-      {
-        title: "Web Accessibility Analyst",
-        company: "Public Sector Evaluation / Government Project",
-        period: "2021 — Present",
-        location: "Tunisia",
-        summary: [
-          "Evaluated more than 500 public websites against digital quality and accessibility criteria.",
-          "Analyzed over 100 performance and accessibility indicators to generate analytical reports for public institutions.",
-          "Conducted audits for 4 government websites using WCAG 2.1 criteria and delivered technical recommendations for improvement.",
-        ],
-        technologies: ["Python", "Lighthouse CLI", "Data Analysis", "KPI Reporting", "Accessibility Audits"],
-      },
-    ],
-    projectsTitle: "Projects",
-    projects: [
-      {
-        name: "Arkam",
-        context: "Public data platform implemented by Idaraty in collaboration with L’INS",
-        description: "A data platform designed to make socio-economic indicators easier to access for journalists, citizens, and decision-makers.",
-        category: "Public data",
-        liveUrl: "https://arkam.africa/",
-        sourceUrl: "https://arkam.africa/",
-        assetKey: "arkam",
-        highlights: [
-          "Collected and processed 3000+ datasets from 80+ public sources.",
-          "Built automated data integration and transformation pipelines.",
-          "Designed dashboards, charts, and downloadable data structures for communication and public reporting.",
-        ],
-        technologies: ["Python", "JavaScript", "SQL", "APIs", "Streamlit", "Data Visualization"],
-      },
-      {
-        name: "Digital Administration Observatory",
-        context: "Public sector performance evaluation",
-        description: "Assessment of public website performance and digital maturity across Tunisian institutions.",
-        category: "Data analysis",
-        liveUrl: "https://idaraty.tn/fr/observatoire",
-        sourceUrl: "https://idaraty.tn/fr/observatoire",
-        highlights: [
-          "Analyzed more than 500 public websites and 100+ indicators.",
-          "Produced analytical reports to support decision-making in public institutions.",
-          "Contributed to improved digital service quality through structured evaluation and reporting.",
-        ],
-        technologies: ["Python", "CLI", "Data Analysis", "KPI Reporting"],
-        assetKey: "observatory",
-      },
-      {
-        name: "Web Accessibility Evaluation",
-        context: "Government accessibility mission",
-        description: "Accessibility audits of public administration websites based on WCAG 2.1 standards.",
-        category: "Accessibility",
-        highlights: [
-          "Conducted accessibility audits for 4 government websites.",
-          "Identified WCAG 2.1 compliance gaps and delivered technical recommendations.",
-          "Helped improve the accessibility of public digital services.",
-        ],
-        technologies: ["Python", "Lighthouse CLI", "Accessibility Testing", "Reporting"],
-        assetKey: "webAccessibility",
-      },
-      {
-        name: "Crowdfunding Platform with ETL Pipeline & Dashboard",
-        context: "Final-year Business Intelligence project",
-        description: "Built a crowdfunding platform and supporting ETL pipeline for campaign data analysis and performance tracking.",
-        category: "Business intelligence",
-        highlights: [
-          "Developed a crowdfunding platform using the MEAN stack.",
-          "Designed a Talend ETL pipeline and modeled data for analytical processing.",
-          "Built Power BI dashboards to monitor campaign outcomes and user behavior.",
-        ],
-        technologies: ["MEAN Stack", "Talend", "Power BI", "ETL"],
-        assetKey: "crowdfunding",
-      },
-      {
-        name: "Semi-automated Web Accessibility Diagnostic Framework",
-        context: "Final-year engineering project",
-        description: "Framework for evaluating public website accessibility with automated data collection and reporting.",
-        category: "Automation",
-        highlights: [
-          "Reduced manual checks by 50–60%.",
-          "Reduced reporting time by 70%.",
-          "Created interactive dashboards and automated PDF reporting to support accessibility experts.",
-        ],
-        technologies: ["Python", "Streamlit", "JSON", "Data Modeling", "Dashboarding"],
-        assetKey: "accessibilityFramework",
-      },
-      {
-        name: "INAI Access to Information Reporting",
-        context: "Digital reporting and monitoring platform for Tunisia’s access-to-information framework",
-        description: "A public reporting experience for monitoring proactive publication, institutional commitments, contact references, action plans, and access-to-information statistics.",
-        category: "Public data",
-        liveUrl: "https://idaraty.tn/fr/rapports/inai-2020-2021#introduction",
-        sourceUrl: "https://idaraty.tn/fr/rapports/inai-2020-2021#introduction",
-        highlights: [
-          "Tracks the implementation of Tunisia’s organic law on access to information.",
-          "Structures monitoring and evaluation data for public institutions.",
-          "Provides a dashboard and periodic reporting context for the INAI framework.",
-        ],
-        technologies: ["Open data", "KPI", "Reporting", "Data analysis"],
-      },
-      {
-        name: "9anoun",
-        context: "Educational legal information platform",
-        description: "A public platform that makes Tunisian legal texts easier to discover and understand, with educational content and a podcast experience.",
-        category: "Information platform",
-        liveUrl: "https://9anoun.tn/fr?from=idaraty",
-        sourceUrl: "https://9anoun.tn/fr?from=idaraty",
-        highlights: [
-          "Organizes legal texts and related educational explanations.",
-          "Provides a French-language browsing experience for legal information.",
-          "Includes a podcast area focused on simplifying labour law.",
-        ],
-        technologies: ["Information architecture", "Search", "Content platform"],
-        assetKey: "nineanoun",
-      },
-    ],
-    skillsTitle: "Skills",
-    skills: [
-      { label: "Languages", items: ["Python", "R", "SQL", "JavaScript"] },
-      { label: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "NoSQL", "PL/SQL", "ORMs"] },
-      { label: "BI & Data", items: ["Power BI", "ETL", "Data Transformation", "Data Analysis", "Data Visualization", "KPI Design"] },
-      { label: "Cloud & Integration", items: ["Azure", "Databricks", "REST APIs", "API Integration", "Data Pipelines"] },
-      { label: "AI & Data Science", items: ["GenAI", "Prompt Engineering", "LLMs", "Agentic AI", "RAG", "NLP", "Machine Learning", "Deep Learning"] },
-      { label: "Design & UX", items: ["Wireframing", "Prototyping", "BPMN", "User-Centered Design", "Empathy", "Process Optimization"] },
-      { label: "Tools", items: ["Streamlit", "Git", "GitHub", "Draw.io", "Mermaid", "Sketch", "Lighthouse CLI"] },
-    ],
-    educationTitle: "Education",
-    education: [
-      { degree: "Engineering Degree in Computer Science — ERP & Business Intelligence", institution: "Private Higher School of Engineering and Technology", period: "2021 — 2025", note: "With honors" },
-      { degree: "Applied License in Business Intelligence", institution: "Higher Institute of Management of Tunis", period: "2018 — 2021" },
-      { degree: "Baccalaureate in Computer Science", institution: "Habib Thameur High School, Bizerte", period: "2014 — 2018" },
-    ],
-    certificationsTitle: "Certifications",
-    certifications: [
-      { name: "PMI / TenStep BPM & BPMN", issuer: "PMI / TenStep", year: "2023" },
-    ],
-    languagesTitle: "Languages",
-    languages: [
-      { language: "Arabic", level: "Native" },
-      { language: "French", level: "B2 / Fluent for professional work" },
-      { language: "English", level: "B2 / Fluent for professional work" },
-      { language: "Spanish", level: "Basic" },
-    ],
-    contactTitle: "Contact",
-    contact: {
-      heading: "Let’s build something useful with data.",
-      description: "I’m open to data engineering, BI, and AI-enabled analytics opportunities where clean data and thoughtful analysis drive better decisions.",
-      email: "Email",
-      phone: "Phone",
-      linkedin: "LinkedIn",
-      location: "Location",
-    },
-  },
-  fr: {
-    nav: { about: "À propos", experience: "Expérience", projects: "Projets", skills: "Compétences", education: "Formation", contact: "Contact", resume: "CV" },
-    hero: {
-      eyebrow: "Data Engineer & BI Analyst | GenAI",
-      name: "Dhia Ben Cheikh",
-      title: "Transformer les données en information exploitable et en décisions concrètes.",
-      description: "Je conçois des pipelines de données, des tableaux de bord BI et des workflows assistés par l’IA pour aider les organisations à exploiter leurs données de manière fiable.",
-      primaryCta: "Me contacter",
-      secondaryCta: "Voir les projets",
-      resumeLabel: "Télécharger le CV",
-    },
-    about: {
-      title: "À propos",
-      intro: "Je suis data engineer et BI analyst avec 5 ans d’expérience dans la mise en place de systèmes analytiques pour les institutions, les projets du secteur public et les initiatives digitales. Mon travail couvre l’automatisation des pipelines ETL, l’analyse de données multi-sources, le reporting BI et le support IA dans les processus décisionnels.",
-      bullets: [
-        "Solide maîtrise de Python, SQL et de l’automatisation des pipelines de données pour le reporting et l’analyse opérationnelle.",
-        "Expérience dans la conception de tableaux de bord et de visualisations analytiques destinés aux décideurs comme aux équipes techniques.",
-        "Attentif à la qualité des données, à la clarté des processus et à la transformation d’informations fragmentées en insights exploitables.",
-      ],
-    },
-    dataPerspective: {
-      title: "Perspective data",
-      intro: "Mon travail suit un chemin reproductible : rendre l’information complexe lisible, construire les systèmes qui la rendent fiable, puis livrer une interface exploitable.",
-      steps: [
-        { label: "Collecter", detail: "Réunir des données publiques, multi-sources et opérationnelles." },
-        { label: "Comprendre", detail: "S’appuyer sur l’analyse, les KPI et les critères d’accessibilité." },
-        { label: "Modéliser", detail: "Transformer les données en pipelines, structures et vues décisionnelles." },
-        { label: "Construire", detail: "Donner forme au modèle via des dashboards, rapports et workflows intelligents." },
-        { label: "Livrer", detail: "Rendre le résultat utile aux institutions, experts et citoyens." },
-      ],
-    },
-    experienceTitle: "Expérience",
-    experience: [
-      {
-        title: "Data Analyst (Analyste BI)",
-        company: "Idaraty",
-        period: "Septembre 2021 — Aujourd’hui",
-        location: "Tunis / Ariana, Tunisie",
-        summary: [
-          "Automatisation des pipelines de données et des processus de reporting à l’aide de Python et SQL pour réduire les délais de production des rapports.",
-          "Analyse de données issues du secteur public et conception de tableaux de bord, graphiques et infographies pour soutenir la communication et la prise de décision.",
-          "Collaboration avec l’Instance d’Accès à l’Information pour structurer leur premier rapport annuel numérique et préparer les supports de présentation officielle.",
-          "Co-animation d’un atelier de data visualisation à l’IPSI pour accompagner des étudiants dans l’interprétation pratique des données.",
-        ],
-        technologies: ["Python", "SQL", "Power BI", "ETL", "Data Visualization", "KPI"],
-      },
-      {
-        title: "AI Engineer",
-        company: "Freelance",
-        period: "Avril 2026 — Mai 2026",
-        location: "Télétravail",
-        summary: [
-          "Développement d’un agent IA conversationnel pour des livreurs via Telegram afin d’optimiser les trajets et assister les décisions en temps réel.",
-          "Intégration de données externes liées à la météo, au trafic, aux accidents et aux blocages routiers dans le workflow décisionnel.",
-          "Amélioration de l’efficacité opérationnelle grâce à un système intelligent orienté contexte.",
-        ],
-        technologies: ["OpenClaw", "Python", "Telegram Bot", "GenAI", "Prompt Engineering", "Géolocalisation"],
-      },
-      {
-        title: "Analyste en accessibilité Web",
-        company: "Évaluation du secteur public / Projet gouvernemental",
-        period: "2021 — Aujourd’hui",
-        location: "Tunisie",
-        summary: [
-          "Évaluation de plus de 500 sites publics à partir de critères de qualité numérique et d’accessibilité.",
-          "Analyse de plus de 100 indicateurs de performance et d’accessibilité pour produire des rapports institutionnels.",
-          "Réalisation d’audits d’accessibilité de 4 sites web gouvernementaux selon les standards WCAG 2.1 et recommandations techniques.",
-        ],
-        technologies: ["Python", "Lighthouse CLI", "Analyse de données", "KPI", "Audits d’accessibilité"],
-      },
-    ],
-    projectsTitle: "Projets",
-    projects: [
-      {
-        name: "Arkam",
-        context: "Plateforme de données publiques mise en œuvre par Idaraty en collaboration avec l’INS",
-        description: "Une plateforme de données destinée à rendre les indicateurs socio-économiques plus accessibles aux journalistes, citoyens et décideurs.",
-        category: "Données publiques",
-        liveUrl: "https://arkam.africa/",
-        sourceUrl: "https://arkam.africa/",
-        assetKey: "arkam",
-        highlights: [
-          "Collecte et traitement de plus de 3000 jeux de données issus de plus de 80 sources publiques.",
-          "Mise en place de pipelines d’intégration et de transformation automatisés.",
-          "Création de tableaux de bord, graphiques et fichiers de données téléchargeables pour la communication publique.",
-        ],
-        technologies: ["Python", "JavaScript", "SQL", "APIs", "Streamlit", "Data Visualization"],
-      },
-      {
-        name: "Observatoire de l’Administration Digitale",
-        context: "Évaluation de la performance du secteur public",
-        description: "Analyse de la performance numérique et de la maturité digitale des institutions publiques tunisiennes.",
-        category: "Analyse de données",
-        liveUrl: "https://idaraty.tn/fr/observatoire",
-        sourceUrl: "https://idaraty.tn/fr/observatoire",
-        highlights: [
-          "Analyse de plus de 500 sites publics et de 100+ indicateurs.",
-          "Production de rapports analytiques pour soutenir la prise de décision au sein des institutions publiques.",
-          "Contribution à l’amélioration de la qualité des services numériques publics.",
-        ],
-        technologies: ["Python", "CLI", "Analyse de données", "KPI"],
-        assetKey: "observatory",
-      },
-      {
-        name: "Évaluation de l’accessibilité web",
-        context: "Mission gouvernementale d’accessibilité",
-        description: "Audits d’accessibilité de sites administratifs selon les standards WCAG 2.1.",
-        category: "Accessibilité",
-        highlights: [
-          "Réalisation d’audits d’accessibilité pour 4 sites web administratifs.",
-          "Identification des non-conformités WCAG 2.1 et recommandations techniques.",
-          "Contribution à l’amélioration de l’accessibilité des services publics en ligne.",
-        ],
-        technologies: ["Python", "Lighthouse CLI", "Tests d’accessibilité", "Reporting"],
-        assetKey: "webAccessibility",
-      },
-      {
-        name: "Plateforme de Crowdfunding avec Pipeline ETL et Dashboard",
-        context: "Projet de fin d’études en Business Intelligence",
-        description: "Développement d’une plateforme de financement participatif avec pipeline ETL pour l’analyse des performances des campagnes.",
-        category: "Business intelligence",
-        highlights: [
-          "Développement de la plateforme avec la stack MEAN.",
-          "Conception d’un pipeline ETL Talend et modélisation des données.",
-          "Création de tableaux de bord Power BI pour suivre les campagnes et le comportement des utilisateurs.",
-        ],
-        technologies: ["MEAN Stack", "Talend", "Power BI", "ETL"],
-        assetKey: "crowdfunding",
-      },
-      {
-        name: "Framework semi-automatisé de diagnostic de l’accessibilité web",
-        context: "Projet de fin d’études en ingénierie",
-        description: "Framework d’évaluation de l’accessibilité des sites publics avec collecte automatisée et reporting structuré.",
-        category: "Automatisation",
-        highlights: [
-          "Réduction de 50 à 60 % des contrôles manuels.",
-          "Réduction de 70 % du temps de production des rapports.",
-          "Création de tableaux de bord interactifs et de rapports PDF automatisés pour les experts en accessibilité.",
-        ],
-        technologies: ["Python", "Streamlit", "JSON", "Modélisation de données", "Dashboards"],
-        assetKey: "accessibilityFramework",
-      },
-      {
-        name: "Rapport INAI — Accès à l’information",
-        context: "Plateforme de suivi et de reporting du cadre tunisien d’accès à l’information",
-        description: "Une expérience publique de reporting pour suivre la publication proactive, les engagements institutionnels, les références de contact, les plans d’action et les statistiques liées au droit d’accès à l’information.",
-        category: "Données publiques",
-        liveUrl: "https://idaraty.tn/fr/rapports/inai-2020-2021#introduction",
-        sourceUrl: "https://idaraty.tn/fr/rapports/inai-2020-2021#introduction",
-        highlights: [
-          "Suit la mise en œuvre de la loi organique tunisienne relative au droit d’accès à l’information.",
-          "Structure les données de suivi et d’évaluation des organismes publics.",
-          "Présente un contexte de tableau de bord et de rapports périodiques pour le cadre de l’INAI.",
-        ],
-        technologies: ["Open data", "KPI", "Reporting", "Analyse de données"],
-      },
-      {
-        name: "9anoun",
-        context: "Plateforme éducative d’information juridique",
-        description: "Une plateforme publique qui facilite la découverte et la compréhension des textes de loi tunisiens grâce à des contenus éducatifs et une expérience podcast.",
-        category: "Plateforme d’information",
-        liveUrl: "https://9anoun.tn/fr?from=idaraty",
-        sourceUrl: "https://9anoun.tn/fr?from=idaraty",
-        highlights: [
-          "Organise les textes juridiques et leurs explications pédagogiques.",
-          "Propose une expérience de consultation en français pour l’information juridique.",
-          "Comprend un espace podcast consacré à la simplification du droit du travail.",
-        ],
-        technologies: ["Architecture de l’information", "Recherche", "Plateforme de contenu"],
-        assetKey: "nineanoun",
-      },
-    ],
-    skillsTitle: "Compétences",
-    skills: [
-      { label: "Langages", items: ["Python", "R", "SQL", "JavaScript"] },
-      { label: "Bases de données", items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite", "NoSQL", "PL/SQL", "ORMs"] },
-      { label: "BI & Données", items: ["Power BI", "ETL", "Transformation de données", "Analyse de données", "Data Visualization", "KPI"] },
-      { label: "Cloud & Intégration", items: ["Azure", "Databricks", "REST APIs", "Intégration API", "Data Pipelines"] },
-      { label: "IA & Data Science", items: ["GenAI", "Prompt Engineering", "LLMs", "Agentic AI", "RAG", "NLP", "Machine Learning", "Deep Learning"] },
-      { label: "Design & UX", items: ["Wireframing", "Prototypage", "BPMN", "Conception centrée utilisateur", "Empathie", "Optimisation des processus"] },
-      { label: "Outils", items: ["Streamlit", "Git", "GitHub", "Draw.io", "Mermaid", "Sketch", "Lighthouse CLI"] },
-    ],
-    educationTitle: "Formation",
-    education: [
-      { degree: "Diplôme d’ingénieur en informatique — Spécialité ERP & Business Intelligence", institution: "École Supérieure Privée d’Ingénierie et de Technologie", period: "2021 — 2025", note: "Mention Très Bien" },
-      { degree: "Licence appliquée en Business Intelligence", institution: "Institut Supérieur de Gestion de Tunis", period: "2018 — 2021" },
-      { degree: "Baccalauréat en Informatique", institution: "Lycée Habib Thameur Bizerte", period: "2014 — 2018" },
-    ],
-    certificationsTitle: "Certifications",
-    certifications: [
-      { name: "PMI / TenStep BPM et BPMN", issuer: "PMI / TenStep", year: "2023" },
-    ],
-    languagesTitle: "Langues",
-    languages: [
-      { language: "Arabe", level: "Langue maternelle" },
-      { language: "Français", level: "B2 / Courant pour le travail professionnel" },
-      { language: "Anglais", level: "B2 / Courant pour le travail professionnel" },
-      { language: "Espagnol", level: "Notions" },
-    ],
-    contactTitle: "Contact",
-    contact: {
-      heading: "Construisons quelque chose d’utile avec les données.",
-      description: "Je suis ouvert aux opportunités en data engineering, BI et analytics pilotées par l’IA, là où la qualité des données et l’analyse rigoureuse soutiennent de meilleures décisions.",
-      email: "E-mail",
-      phone: "Téléphone",
-      linkedin: "LinkedIn",
-      location: "Localisation",
-    },
-  },
+/** Text that exists in both languages. */
+export type Text = Record<Locale, string>;
+
+export type Figure = { src: string; width: number; height: number; alt: Text; caption: Text };
+
+export type CaseStudy = {
+  id: string;
+  name: Text;
+  context: Text;
+  problem: Text;
+  role: Text;
+  flow: Text[];
+  work: Text[];
+  results: { value: Text; label: Text }[];
+  technologies: string[];
+  liveUrl?: string;
+  figures: Figure[];
 };
+
+export type SmallProject = {
+  name: Text;
+  context: Text;
+  description: Text;
+  technologies: string[];
+  figures: Figure[];
+};
+
+export type Experience = {
+  /** Leave out when the job title is not confirmed yet. */
+  title?: Text;
+  company: string;
+  period: Text;
+  location?: Text;
+  points: Text[];
+  technologies: string[];
+  link?: { url: string; label: Text };
+};
+
+export const contactInfo = {
+  email: "dhia.bencheikh@esprit.tn",
+  linkedin: "https://www.linkedin.com/in/dhiabencheikh",
+  github: "https://github.com/dhiabench",
+  location: { en: "Tunis, Tunisia", fr: "Tunis, Tunisie" } satisfies Text,
+};
+
+/**
+ * Resume download. Put the PDFs in /public and set the paths here, for example
+ * { en: "/resume-en.pdf", fr: "/resume-fr.pdf" }. The buttons stay hidden for a
+ * language that has no file. Check that a PDF has no phone number before adding it.
+ */
+export const resumeFiles: Partial<Record<Locale, string>> = {};
+
+export const ui = {
+  skip: { en: "Skip to content", fr: "Aller au contenu" },
+  menu: { en: "Menu", fr: "Menu" },
+  primaryNav: { en: "Main navigation", fr: "Navigation principale" },
+  language: { en: "Language", fr: "Langue" },
+  resume: { en: "Download resume", fr: "Télécharger le CV" },
+  contactMe: { en: "Contact me", fr: "Me contacter" },
+  viewProjects: { en: "View projects", fr: "Voir les projets" },
+  portrait: { en: "Portrait of Dhia Ben Cheikh", fr: "Portrait de Dhia Ben Cheikh" },
+  keyFigures: { en: "Key figures", fr: "Chiffres clés" },
+  problem: { en: "The problem", fr: "Le problème" },
+  role: { en: "My role", fr: "Mon rôle" },
+  flow: { en: "How the data moves", fr: "Le parcours des données" },
+  work: { en: "What I did", fr: "Ce que j’ai réalisé" },
+  results: { en: "Results", fr: "Résultats" },
+  tools: { en: "Tools", fr: "Outils" },
+  live: { en: "Visit the live site", fr: "Voir le site en ligne" },
+  screenshots: { en: "More screenshots", fr: "Plus de captures d’écran" },
+  onlyScreenshots: { en: "Screenshots", fr: "Captures d’écran" },
+  newTab: { en: "(opens in a new tab)", fr: "(nouvel onglet)" },
+  otherProjects: { en: "Other projects", fr: "Autres projets" },
+  email: { en: "Email", fr: "E-mail" },
+  location: { en: "Location", fr: "Lieu" },
+  top: { en: "Back to top", fr: "Haut de page" },
+} satisfies Record<string, Text>;
+
+export const nav: { id: string; label: Text }[] = [
+  { id: "projects", label: { en: "Projects", fr: "Projets" } },
+  { id: "experience", label: { en: "Experience", fr: "Expérience" } },
+  { id: "skills", label: { en: "Skills", fr: "Compétences" } },
+  { id: "education", label: { en: "Education", fr: "Formation" } },
+  { id: "contact", label: { en: "Contact", fr: "Contact" } },
+];
+
+export const hero = {
+  name: "Dhia Ben Cheikh",
+  role: "Analytics Engineer",
+  statement: {
+    en: "I turn scattered public data into reliable models and dashboards.",
+    fr: "Je transforme des données publiques dispersées en modèles fiables et en tableaux de bord.",
+  } satisfies Text,
+  description: {
+    en: "5 years of experience in public data: Python and SQL pipelines, data modeling, indicators and dashboards. I also build generative AI tools.",
+    fr: "5 ans d’expérience dans la donnée publique : pipelines Python et SQL, modélisation, indicateurs et tableaux de bord. Je conçois aussi des outils d’IA générative.",
+  } satisfies Text,
+};
+
+export const keyFigures: { value: Text; label: Text }[] = [
+  { value: { en: "3,000+", fr: "3 000+" }, label: { en: "datasets integrated", fr: "jeux de données intégrés" } },
+  { value: { en: "80+", fr: "80+" }, label: { en: "public data sources", fr: "sources de données publiques" } },
+  { value: { en: "500+", fr: "500+" }, label: { en: "public websites evaluated", fr: "sites web publics évalués" } },
+  { value: { en: "35,000+", fr: "35 000+" }, label: { en: "visits to the Arkam platform", fr: "visites sur la plateforme Arkam" } },
+];
+
+const asset = (file: string) => `/project-assets/${file}`;
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "arkam",
+    name: { en: "Arkam", fr: "Arkam" },
+    context: { en: "Open data platform, Idaraty with Tunisia’s National Institute of Statistics (INS)", fr: "Plateforme open data, Idaraty avec l’Institut National de la Statistique (INS)" },
+    problem: {
+      en: "Socio-economic figures are published by dozens of institutions, in different places and formats. Journalists, citizens and decision-makers struggle to find and compare them.",
+      fr: "Les chiffres socio-économiques sont publiés par des dizaines d’institutions, à des endroits et dans des formats différents. Journalistes, citoyens et décideurs peinent à les trouver et à les comparer.",
+    },
+    role: { en: "Data Engineer and Data Analyst at Idaraty, from 2022.", fr: "Data Engineer et Data Analyst chez Idaraty, à partir de 2022." },
+    flow: [
+      { en: "80+ public sources", fr: "80+ sources publiques" },
+      { en: "Automated integration", fr: "Intégration automatisée" },
+      { en: "Cleaning and structuring", fr: "Nettoyage et structuration" },
+      { en: "Charts and downloads", fr: "Graphiques et fichiers" },
+    ],
+    work: [
+      { en: "Collected, integrated and processed 3,000+ datasets.", fr: "Collecte, intégration et traitement de plus de 3 000 jeux de données." },
+      { en: "Built automated pipelines to integrate and transform data from many sources.", fr: "Développement de pipelines automatisés d’intégration et de transformation de données multi-sources." },
+      { en: "Structured inconsistent data so it could be analyzed, charted and downloaded.", fr: "Structuration de données hétérogènes pour l’analyse, la visualisation et le téléchargement." },
+    ],
+    results: [
+      { value: { en: "35,000+", fr: "35 000+" }, label: { en: "platform visits", fr: "visites sur la plateforme" } },
+      { value: { en: "10,000+", fr: "10 000+" }, label: { en: "subscribers from a campaign I contributed to", fr: "abonnés grâce à une campagne à laquelle j’ai contribué" } },
+    ],
+    technologies: ["Python", "SQL", "JavaScript", "API", "Streamlit"],
+    liveUrl: "https://arkam.africa/",
+    figures: [
+      { src: asset("arkam3.png"), width: 1614, height: 915, alt: { en: "Arkam line chart of meat production in Tunisia by type, 2014 to 2022, with its sources and a download button", fr: "Graphique Arkam de la production de viande en Tunisie par type, de 2014 à 2022, avec ses sources et un bouton de téléchargement" }, caption: { en: "Every chart shows its sources and can be downloaded.", fr: "Chaque graphique indique ses sources et peut être téléchargé." } },
+      { src: asset("arkam1.png"), width: 1847, height: 915, alt: { en: "Arkam home page", fr: "Page d’accueil d’Arkam" }, caption: { en: "Home page", fr: "Page d’accueil" } },
+      { src: asset("arkam2.png"), width: 1719, height: 898, alt: { en: "Arkam overview of countries, topics, filters and sources", fr: "Présentation des pays, thèmes, filtres et sources d’Arkam" }, caption: { en: "Topics, filters and sources", fr: "Thèmes, filtres et sources" } },
+    ],
+  },
+  {
+    id: "accessibility-framework",
+    name: { en: "Web accessibility diagnostic framework", fr: "Framework de diagnostic de l’accessibilité web" },
+    context: { en: "Final-year engineering project at Idaraty, June to December 2025", fr: "Projet de fin d’études d’ingénieur chez Idaraty, juin à décembre 2025" },
+    problem: {
+      en: "Checking a public website against accessibility rules took many manual steps, and each report was slow to produce.",
+      fr: "Vérifier l’accessibilité d’un site public demandait beaucoup de contrôles manuels, et chaque rapport était long à produire.",
+    },
+    role: { en: "I designed and built the framework: data collection, data model, indicators, dashboards and reports.", fr: "J’ai conçu et développé le framework : collecte, modèle de données, indicateurs, tableaux de bord et rapports." },
+    flow: [
+      { en: "Lighthouse scan", fr: "Scan Lighthouse" },
+      { en: "Transform the JSON", fr: "Transformation du JSON" },
+      { en: "Expert review", fr: "Révision par l’expert" },
+      { en: "Dashboard and PDF", fr: "Tableau de bord et PDF" },
+    ],
+    work: [
+      { en: "Wrote Python scripts to collect, transform and analyze the scan results.", fr: "Scripts Python de collecte, de transformation et d’analyse des résultats de scan." },
+      { en: "Designed a data model for accessibility evaluations.", fr: "Conception d’un modèle de données pour l’évaluation de l’accessibilité." },
+      { en: "Defined indicators for compliance rate, severity and which fixes to do first.", fr: "Calcul d’indicateurs : taux de conformité, sévérité et priorisation des corrections." },
+      { en: "Built interactive Streamlit dashboards and automatic PDF reports.", fr: "Tableaux de bord Streamlit interactifs et rapports PDF automatiques." },
+    ],
+    results: [
+      { value: { en: "70%", fr: "70 %" }, label: { en: "less time to produce a report", fr: "de temps en moins pour produire un rapport" } },
+      { value: { en: "50–60%", fr: "50 à 60 %" }, label: { en: "fewer manual checks", fr: "de contrôles manuels en moins" } },
+    ],
+    technologies: ["Python", "Lighthouse CLI", "Streamlit", "JSON", "WCAG"],
+    figures: [
+      { src: asset("semi-automatedframework-batchanalysischart1.png"), width: 1617, height: 828, alt: { en: "Dashboard of consolidated indicators across several sites: global score, median, compliance and most frequent problems", fr: "Tableau des indicateurs consolidés de plusieurs sites : score global, médiane, conformité et problèmes les plus fréquents" }, caption: { en: "Indicators across several sites in one view.", fr: "Les indicateurs de plusieurs sites dans une seule vue." } },
+      { src: asset("semi-automatedframework-dashboard1.png"), width: 1065, height: 707, alt: { en: "Main dashboard with score, pages audited, failed audits and effort needed", fr: "Tableau de bord principal : score, pages auditées, audits en échec et effort nécessaire" }, caption: { en: "Results for one site", fr: "Résultats pour un site" } },
+      { src: asset("semi-automatedframework-dashboard3.png"), width: 1136, height: 572, alt: { en: "Bar chart of the ten most frequent accessibility problems", fr: "Graphique des dix problèmes d’accessibilité les plus fréquents" }, caption: { en: "Ten most frequent problems", fr: "Dix problèmes les plus fréquents" } },
+      { src: asset("semi-automatedframework-dashboard4.png"), width: 1142, height: 581, alt: { en: "Bar chart of compliance by WCAG level A, AA and AAA", fr: "Graphique de conformité par niveau WCAG A, AA et AAA" }, caption: { en: "Compliance by WCAG level", fr: "Conformité par niveau WCAG" } },
+    ],
+  },
+  {
+    id: "observatory",
+    name: { en: "Digital Administration Observatory", fr: "Observatoire de l’Administration Digitale" },
+    context: { en: "Monitoring of Tunisian public websites, Idaraty", fr: "Suivi des sites web publics tunisiens, Idaraty" },
+    problem: {
+      en: "Public institutions need a clear view of how well their websites work and what to improve.",
+      fr: "Les institutions publiques ont besoin d’une vision claire de la qualité de leurs sites web et des améliorations à apporter.",
+    },
+    role: { en: "Web accessibility analyst at Idaraty, from 2021.", fr: "Analyste en accessibilité web chez Idaraty, à partir de 2021." },
+    flow: [
+      { en: "500+ public websites", fr: "500+ sites publics" },
+      { en: "100+ indicators", fr: "100+ indicateurs" },
+      { en: "4 themes", fr: "4 axes" },
+      { en: "Reports for institutions", fr: "Rapports aux institutions" },
+    ],
+    work: [
+      { en: "Evaluated 500+ public websites on accessibility, performance and availability.", fr: "Évaluation de plus de 500 sites publics : accessibilité, performance et disponibilité." },
+      { en: "Produced analysis tables and reports for public institutions, and contributed to custom reports for public and private organizations.", fr: "Production de tableaux d’analyse et de rapports pour les institutions publiques, et participation à des rapports personnalisés pour des organisations publiques et privées." },
+      { en: "Audited 4 government websites against WCAG 2.1, with detailed findings and technical recommendations.", fr: "Audit de 4 sites administratifs selon les WCAG 2.1, avec constats détaillés et recommandations techniques." },
+    ],
+    results: [
+      { value: { en: "500+", fr: "500+" }, label: { en: "websites evaluated", fr: "sites évalués" } },
+      { value: { en: "4", fr: "4" }, label: { en: "government websites audited in depth", fr: "sites administratifs audités en détail" } },
+    ],
+    technologies: ["Python", "Lighthouse CLI", "KPI", "WCAG 2.1"],
+    liveUrl: "https://idaraty.tn/fr/observatoire",
+    figures: [
+      { src: asset("OAD3.png"), width: 1679, height: 914, alt: { en: "Observatory summary: 148 sites with good performance, 223 out of service, and a chart of performance scores", fr: "Résumé de l’Observatoire : 148 sites performants, 223 hors service et un graphique des notes de performance" }, caption: { en: "Summary of public websites, July 2023.", fr: "État des sites publics, juillet 2023." } },
+      { src: asset("OAD2.png"), width: 1686, height: 913, alt: { en: "The four themes: availability, performance, accessibility and search ranking", fr: "Les quatre axes : disponibilité, performances, accessibilité et référencement" }, caption: { en: "Four evaluation themes", fr: "Quatre axes d’évaluation" } },
+      { src: asset("OAD1.png"), width: 1901, height: 919, alt: { en: "Observatory home page", fr: "Page d’accueil de l’Observatoire" }, caption: { en: "Home page", fr: "Page d’accueil" } },
+    ],
+  },
+];
+
+export const smallProjects: SmallProject[] = [
+  {
+    name: { en: "Crowdfunding platform with ETL and reporting", fr: "Plateforme de crowdfunding avec ETL et reporting" },
+    context: { en: "Bachelor’s final project at Trivaw, March to June 2021", fr: "Projet de fin de licence chez Trivaw, mars à juin 2021" },
+    description: {
+      en: "I developed the platform, designed the Talend pipeline and the campaign data model, then built Power BI dashboards to follow campaigns and user behavior.",
+      fr: "J’ai développé la plateforme, conçu le pipeline Talend et le modèle de données des campagnes, puis créé les tableaux de bord Power BI pour suivre les campagnes et le comportement des utilisateurs.",
+    },
+    technologies: ["Talend", "Power BI", "MEAN Stack"],
+    figures: [
+      { src: asset("crowdfunding-1.png"), width: 1319, height: 740, alt: { en: "Power BI page with contributions, projects, contributors and success rate", fr: "Page Power BI : contributions, projets, contributeurs et taux de réussite" }, caption: { en: "Performance indicators in Power BI", fr: "Indicateurs de performance dans Power BI" } },
+      { src: asset("crowdfunding-3.png"), width: 1325, height: 749, alt: { en: "Power BI page with success rate by month, field and region", fr: "Page Power BI : taux de réussite par mois, domaine et région" }, caption: { en: "Success rate by month, field and region", fr: "Taux de réussite par mois, domaine et région" } },
+      { src: asset("crowdfunding-2.png"), width: 1324, height: 746, alt: { en: "Power BI page with contributions over time", fr: "Page Power BI : évolution des contributions" }, caption: { en: "Contributions over time", fr: "Évolution des contributions" } },
+    ],
+  },
+  {
+    name: { en: "AI assistant for delivery drivers", fr: "Assistant IA pour livreurs" },
+    context: { en: "Freelance, April to May 2026", fr: "Freelance, avril à mai 2026" },
+    description: {
+      en: "A Telegram assistant that helps drivers choose a route. It combines live weather, traffic, accidents and road closures, suggests a better route and estimates fuel use.",
+      fr: "Un assistant Telegram qui aide les livreurs à choisir leur trajet. Il combine météo, trafic, accidents et routes bloquées en temps réel, propose un meilleur itinéraire et estime la consommation de carburant.",
+    },
+    technologies: ["Python", "OpenClaw", "Google APIs", "Telegram Bot"],
+    figures: [],
+  },
+];
+
+export const experience: Experience[] = [
+  {
+    company: "Doctopass International",
+    period: { en: "Since September 2026", fr: "Depuis septembre 2026" },
+    points: [],
+    technologies: [],
+  },
+  {
+    title: { en: "AI Engineer", fr: "AI Engineer" },
+    company: "Freelance",
+    period: { en: "April to May 2026", fr: "Avril à mai 2026" },
+    location: { en: "Remote", fr: "Télétravail" },
+    points: [
+      { en: "Built a Telegram assistant that supports delivery drivers during their trips.", fr: "Développement d’un assistant Telegram qui accompagne les livreurs pendant leurs trajets." },
+      { en: "Connected live weather, traffic, accident and road closure data.", fr: "Intégration en temps réel de la météo, du trafic, des accidents et des blocages de routes." },
+    ],
+    technologies: ["Python", "OpenClaw", "Google APIs", "Telegram Bot"],
+  },
+  {
+    title: { en: "Data Analyst (BI)", fr: "Data Analyst (Analyste BI)" },
+    company: "Idaraty",
+    period: { en: "From September 2021", fr: "À partir de septembre 2021" },
+    location: { en: "Tunis, Tunisia", fr: "Tunis, Tunisie" },
+    points: [
+      { en: "Automated data pipelines and reporting in Python and SQL.", fr: "Automatisation des pipelines de données et du reporting en Python et SQL." },
+      { en: "Turned public sector data into dashboards, charts and infographics.", fr: "Conception de tableaux de bord, graphiques et infographies à partir de données du secteur public." },
+      { en: "Worked with the Access to Information Authority (INAI) on its first digital annual report: data structure, content coordination and the official presentation.", fr: "Collaboration avec l’Instance d’Accès à l’Information (INAI) sur son premier rapport annuel numérique : structuration des données, coordination du contenu et présentation officielle." },
+      { en: "Co-led a data visualization workshop at the Institute of Press and Information Sciences (IPSI).", fr: "Co-animation d’un atelier de data visualisation à l’Institut de Presse et des Sciences de l’Information (IPSI)." },
+    ],
+    technologies: ["Python", "SQL", "Streamlit", "JavaScript"],
+    link: { url: "https://idaraty.tn/fr/rapports/inai-2020-2021", label: { en: "See the INAI report", fr: "Voir le rapport de l’INAI" } },
+  },
+];
+
+export const skills: { label: Text; items: Text }[] = [
+  { label: { en: "Languages", fr: "Langages" }, items: { en: "Python, SQL, R, JavaScript", fr: "Python, SQL, R, JavaScript" } },
+  { label: { en: "Data engineering", fr: "Data engineering" }, items: { en: "ETL (Talend, Python), pipelines, data transformation and modeling, REST API integration", fr: "ETL (Talend, Python), pipelines, transformation et modélisation de données, intégration d’API REST" } },
+  { label: { en: "BI and visualization", fr: "BI et visualisation" }, items: { en: "Power BI, Streamlit, KPIs, automated reporting", fr: "Power BI, Streamlit, KPI, reporting automatisé" } },
+  { label: { en: "Databases", fr: "Bases de données" }, items: { en: "PostgreSQL, MySQL, MongoDB, PL/SQL", fr: "PostgreSQL, MySQL, MongoDB, PL/SQL" } },
+  { label: { en: "AI and machine learning", fr: "IA et machine learning" }, items: { en: "Generative AI, conversational agents, prompt engineering, AI workflows, scikit-learn", fr: "IA générative, agents conversationnels, prompt engineering, workflows IA, scikit-learn" } },
+  { label: { en: "Tools and cloud", fr: "Outils et cloud" }, items: { en: "Git, GitHub, BPMN, Azure (basics), Databricks (basics)", fr: "Git, GitHub, BPMN, Azure (notions), Databricks (notions)" } },
+];
+
+export const education: { degree: Text; school: Text; period: string }[] = [
+  {
+    degree: { en: "Engineering degree in computer science, ERP and Business Intelligence", fr: "Diplôme d’ingénieur en informatique, ERP et Business Intelligence" },
+    school: { en: "ESPRIT, Private Higher School of Engineering and Technology. Evening program, with honors.", fr: "ESPRIT, École Supérieure Privée d’Ingénierie et de Technologie. Cours du soir, mention Très Bien." },
+    period: "2021–2025",
+  },
+  {
+    degree: { en: "Bachelor’s degree in Business Intelligence", fr: "Licence appliquée en Business Intelligence" },
+    school: { en: "Higher Institute of Management of Tunis", fr: "Institut Supérieur de Gestion de Tunis" },
+    period: "2018–2021",
+  },
+];
+
+export const certifications: { name: Text; issuer: string; year: string }[] = [
+  { name: { en: "BPM and BPMN certification", fr: "Certification BPM et BPMN" }, issuer: "PMI / TenStep", year: "2023" },
+];
+
+export const languages: { name: Text; level: Text }[] = [
+  { name: { en: "Arabic", fr: "Arabe" }, level: { en: "Native", fr: "Langue maternelle" } },
+  { name: { en: "French", fr: "Français" }, level: { en: "B2", fr: "B2" } },
+  { name: { en: "English", fr: "Anglais" }, level: { en: "B2", fr: "B2" } },
+  { name: { en: "Spanish", fr: "Espagnol" }, level: { en: "Basic", fr: "Notions" } },
+];
+
+export const sections = {
+  projects: { en: "Case studies", fr: "Études de cas" },
+  experience: { en: "Experience", fr: "Expérience" },
+  skills: { en: "Skills", fr: "Compétences" },
+  education: { en: "Education", fr: "Formation" },
+  certification: { en: "Certification", fr: "Certification" },
+  languages: { en: "Languages", fr: "Langues" },
+  contact: { en: "Let’s build something useful with data.", fr: "Construisons quelque chose d’utile avec la donnée." },
+  contactText: {
+    en: "Write to me about analytics engineering, data or BI work.",
+    fr: "Écrivez-moi pour parler d’analytics engineering, de data ou de BI.",
+  },
+} satisfies Record<string, Text>;

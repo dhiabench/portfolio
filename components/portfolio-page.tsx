@@ -3,338 +3,213 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
-  contactInfo,
-  locales,
-  portfolioContent,
-  type Locale,
-  type ProjectItem,
+  caseStudies, certifications, contactInfo, education, experience, hero, keyFigures, languages,
+  locales, nav, resumeFiles, sections, skills, smallProjects, ui,
+  type CaseStudy, type Figure, type Locale, type Text,
 } from "@/data/portfolio";
-import { projectAssets, type ProjectAssetCollection } from "@/data/project-assets";
 
-const navItems = [
-  ["about", "01"],
-  ["experience", "02"],
-  ["projects", "03"],
-  ["data", "04"],
-  ["contact", "05"],
-] as const;
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const ecosystem = [
-  { label: "Python", type: "language", projects: ["Arkam", "Observatory", "Accessibility"] },
-  { label: "SQL", type: "language", projects: ["Arkam", "Reporting"] },
-  { label: "Power BI", type: "interface", projects: ["Crowdfunding", "Reporting"] },
-  { label: "Streamlit", type: "interface", projects: ["Arkam", "Accessibility"] },
-  { label: "ETL", type: "system", projects: ["Crowdfunding", "Arkam"] },
-  { label: "WCAG 2.1", type: "standard", projects: ["Accessibility", "Observatory"] },
-  { label: "GenAI", type: "system", projects: ["Delivery agent"] },
-];
-
-function SectionMarker({ number, label }: { number: string; label: string }) {
+function ExternalLink({ href, locale, className, children }: { href: string; locale: Locale; className?: string; children: React.ReactNode }) {
   return (
-    <div className="section-marker">
-      <span>{number}</span>
-      <span>{label}</span>
-    </div>
+    <a href={href} target="_blank" rel="noreferrer" className={className}>
+      {children} <span aria-hidden="true">↗</span><span className="sr-only"> {ui.newTab[locale]}</span>
+    </a>
   );
 }
 
-function Tag({ children }: { children: React.ReactNode }) {
-  return <span className="data-tag">{children}</span>;
+function Tags({ items, locale }: { items: string[]; locale: Locale }) {
+  return <ul className="tags" aria-label={ui.tools[locale]}>{items.map((item) => <li key={item}>{item}</li>)}</ul>;
 }
 
-function ExternalIcon() {
-  return <span aria-hidden="true">↗</span>;
-}
-
-function GithubIcon() {
-  return <span className="link-icon" aria-hidden="true">GH</span>;
-}
-
-function ProjectCaseStudy({
-  project,
-  index,
-  labels,
-  assets,
-  language,
-  basePath,
-  onOpen,
-}: {
-  project: ProjectItem;
-  index: number;
-  labels: { context: string; approach: string; technology: string; result: string; open: string; close: string; live: string; noLive: string; details: string };
-  assets?: ProjectAssetCollection;
-  language: Locale;
-  basePath: string;
-  onOpen: () => void;
-}) {
-  const hero = assets?.hero;
+/** Every screenshot links to its full-size file, so small text stays readable. */
+function Screenshot({ figure, locale, sizes }: { figure: Figure; locale: Locale; sizes: string }) {
   return (
-    <article className="project-card">
-      <button type="button" className="project-card-main" onClick={onOpen} aria-label={`${labels.open}: ${project.name}`}>
-        <div className={`project-visual ${hero ? "has-image" : ""}`}>
-          {hero ? <Image src={`${basePath}${hero.src}`} alt={hero.alt[language]} fill sizes="(max-width: 700px) 100vw, 50vw" /> : null}
-          <div className="project-visual-grid" />
-          <span className="project-number">0{index + 1}</span>
-          <span className="project-category">{project.category ?? "Project"}</span>
-          <span className="project-open">{labels.details} <ExternalIcon /></span>
-        </div>
-        <div className="project-card-copy">
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-          <div className="case-study-tags">{project.technologies.slice(0, 5).map((tech) => <Tag key={tech}>{tech}</Tag>)}</div>
-        </div>
-      </button>
-      <div className="project-card-links">
-        {project.repoUrl ? <a href={project.repoUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}><GithubIcon /> View on GitHub</a> : null}
-        {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Open live project: ${project.name}`}>{labels.live} <ExternalIcon /></a> : <span className="no-live">{labels.noLive}</span>}
+    <figure className="screenshot">
+      <a href={`${basePath}${figure.src}`} target="_blank" rel="noreferrer">
+        <Image src={`${basePath}${figure.src}`} alt={figure.alt[locale]} width={figure.width} height={figure.height} sizes={sizes} />
+        <span className="sr-only"> {ui.newTab[locale]}</span>
+      </a>
+      <figcaption>{figure.caption[locale]}</figcaption>
+    </figure>
+  );
+}
+
+function MoreScreenshots({ figures, locale, label = ui.screenshots }: { figures: Figure[]; locale: Locale; label?: Text }) {
+  if (figures.length === 0) return null;
+  return (
+    <details className="more">
+      <summary>{label[locale]} ({figures.length})</summary>
+      <div className="gallery">
+        {figures.map((figure) => <Screenshot key={figure.src} figure={figure} locale={locale} sizes="(max-width: 700px) 100vw, 33vw" />)}
       </div>
+    </details>
+  );
+}
+
+function CaseStudyArticle({ study, locale }: { study: CaseStudy; locale: Locale }) {
+  const [main, ...others] = study.figures;
+  return (
+    <article className="case" aria-labelledby={`${study.id}-title`}>
+      <header>
+        <h3 id={`${study.id}-title`}>{study.name[locale]}</h3>
+        <p className="context">{study.context[locale]}</p>
+      </header>
+      <div className="case-top">
+        {main ? <Screenshot figure={main} locale={locale} sizes="(max-width: 900px) 100vw, 60vw" /> : null}
+        <dl className="results" aria-label={ui.results[locale]}>
+          {study.results.map((result) => (
+            <div key={result.label.en}><dt>{result.label[locale]}</dt><dd>{result.value[locale]}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div className="case-body">
+        <div>
+          <h4>{ui.problem[locale]}</h4><p>{study.problem[locale]}</p>
+          <h4>{ui.role[locale]}</h4><p>{study.role[locale]}</p>
+        </div>
+        <div>
+          <h4>{ui.work[locale]}</h4>
+          <ul className="points">{study.work.map((item) => <li key={item.en}>{item[locale]}</li>)}</ul>
+        </div>
+      </div>
+      <h4>{ui.flow[locale]}</h4>
+      <ol className="flow">{study.flow.map((step) => <li key={step.en}>{step[locale]}</li>)}</ol>
+      <div className="case-foot">
+        <Tags items={study.technologies} locale={locale} />
+        {study.liveUrl ? <ExternalLink href={study.liveUrl} locale={locale} className="text-link">{ui.live[locale]}</ExternalLink> : null}
+      </div>
+      <MoreScreenshots figures={others} locale={locale} />
     </article>
   );
 }
 
 export function PortfolioPage() {
-  const [language, setLanguage] = useState<Locale>("en");
-  const [projectFilter, setProjectFilter] = useState("all");
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const content = portfolioContent[language];
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const resumeHref = `${basePath}${language === "en" ? "/resume-en.pdf" : "/resume-fr.pdf"}`;
-  const profileImageSrc = `${basePath}/profile-editorial.jpg`;
-  const copy = language === "en"
-    ? {
-        status: "SYSTEM.STATUS = AVAILABLE",
-        location: "LOCATION = TUNISIA",
-        focus: "FOCUS = SOFTWARE + DATA",
-        portrait: "Portrait of Dhia Ben Cheikh",
-        profileTitle: "A software and data professional",
-        profileText: "I work where systems, information, and people meet: engineering reliable data flows, making patterns visible, and building interfaces that turn analysis into action.",
-        labels: { context: "Context", approach: "Approach & result", technology: "Technology", result: "What changed", open: "Open project details", close: "Close project details", live: "Live project", noLive: "No live demo listed", details: "DETAILS" },
-        ecosystemTitle: "Technology ecosystem",
-        ecosystemIntro: "A map of the tools and standards that recur across my work. The relationships matter more than a list of isolated skills.",
-        projectCount: "selected projects",
-        experienceLabel: "experience",
-        allProjects: "All",
-        liveProject: "Live project",
-        source: "Source page",
-        noLive: "No live demo listed",
-        closeDetails: "Close project details",
-      }
-    : {
-        status: "SYSTEM.STATUS = DISPONIBLE",
-        location: "LOCATION = TUNISIE",
-        focus: "FOCUS = LOGICIEL + DATA",
-        portrait: "Portrait de Dhia Ben Cheikh",
-        profileTitle: "Un professionnel du logiciel et de la donnée",
-        profileText: "Je travaille à l’intersection des systèmes, de l’information et des usages : construire des flux fiables, rendre les tendances lisibles et transformer l’analyse en action.",
-        labels: { context: "Contexte", approach: "Approche & résultat", technology: "Technologies", result: "Ce qui a changé", open: "Ouvrir les détails du projet", close: "Fermer les détails du projet", live: "Projet en ligne", noLive: "Aucune démo en ligne indiquée", details: "DÉTAILS" },
-        ecosystemTitle: "Écosystème technologique",
-        ecosystemIntro: "Une cartographie des outils et standards qui reviennent dans mon travail. Les relations comptent davantage qu’une liste de compétences isolées.",
-        projectCount: "projets sélectionnés",
-        experienceLabel: "d’expérience",
-        allProjects: "Tous",
-        liveProject: "Projet en ligne",
-        source: "Page source",
-        noLive: "Aucune démo en ligne indiquée",
-        closeDetails: "Fermer les détails du projet",
-      };
+  const [locale, setLocale] = useState<Locale>("en");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const resume = resumeFiles[locale];
+
+  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
 
   useEffect(() => {
-    if (!selectedProject) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedProject(null);
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [selectedProject]);
-
-  const projectCategories = Array.from(new Set(content.projects.map((project) => project.category).filter(Boolean))) as string[];
-  const visibleProjects = projectFilter === "all"
-    ? content.projects
-    : content.projects.filter((project) => project.category === projectFilter);
-  const selectedAssets = selectedProject?.assetKey ? projectAssets[selectedProject.assetKey] : undefined;
+    if (!menuOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
+  }, [menuOpen]);
 
   return (
-    <div className="site-shell">
-      <div className="background-grid" aria-hidden="true" />
+    <div id="top">
+      <a className="skip-link" href="#main">{ui.skip[locale]}</a>
       <header className="site-header">
-        <a href="#top" className="brand" aria-label="Dhia Ben Cheikh, home">
-          <span className="brand-mark">DB<span>·</span></span>
-          <span>Dhia Ben Cheikh</span>
-        </a>
-        <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map(([id, number]) => <a key={id} href={`#${id}`}><span>{number}</span>{content.nav[id as keyof typeof content.nav]}</a>)}
-        </nav>
-        <div className="header-actions">
-          <a className="resume-link" href={resumeHref} target="_blank" rel="noreferrer">{content.nav.resume}<span>↗</span></a>
-          <div className="language-switcher" aria-label="Language">
-            {locales.map((locale) => (
-              <button key={locale} type="button" aria-pressed={language === locale} onClick={() => setLanguage(locale)}>
-                {locale.toUpperCase()}
+        <div className="header-inner">
+          <a href="#top" className="brand">{hero.name}</a>
+          <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>{ui.menu[locale]}</button>
+          <nav id="site-nav" className={menuOpen ? "open" : ""} aria-label={ui.primaryNav[locale]}>
+            {nav.map((item) => <a key={item.id} href={`#${item.id}`} onClick={() => setMenuOpen(false)}>{item.label[locale]}</a>)}
+          </nav>
+          <div className="language-switcher" role="group" aria-label={ui.language[locale]}>
+            {locales.map((item) => (
+              <button key={item} type="button" lang={item} aria-pressed={locale === item} onClick={() => setLocale(item)}>
+                {item.toUpperCase()}<span className="sr-only">{item === "en" ? " English" : " Français"}</span>
               </button>
             ))}
           </div>
         </div>
       </header>
 
-      <main id="top">
-        <section className="hero-layout">
-          <div className="hero-copy">
-            <div className="status-line"><span className="status-dot" />{copy.status}</div>
-            <p className="hero-kicker">DATA ENGINEER / BI ANALYST / GENAI</p>
-            <h1>{content.hero.name}<span>.</span></h1>
-            <p className="hero-positioning">{copy.profileTitle}</p>
-            <p className="hero-description">{copy.profileText}</p>
-            <div className="hero-ctas">
-              <a className="button button-primary" href="#contact">{content.hero.primaryCta}<span>↘</span></a>
-              <a className="button button-quiet" href="#projects">{content.hero.secondaryCta}</a>
-            </div>
-            <div className="hero-meta">
-              <span>{copy.location}</span>
-              <span>{copy.focus}</span>
-              <a href={contactInfo.linkedin} target="_blank" rel="noreferrer">LINKEDIN ↗</a>
+      <main id="main">
+        <section className="hero">
+          <div>
+            <h1>{hero.name}</h1>
+            <p className="hero-role">{hero.role}</p>
+            <p className="hero-statement">{hero.statement[locale]}</p>
+            <p className="hero-description">{hero.description[locale]}</p>
+            <div className="actions">
+              <a className="button primary" href="#projects">{ui.viewProjects[locale]}</a>
+              {resume ? <a className="button" href={`${basePath}${resume}`} target="_blank" rel="noreferrer">{ui.resume[locale]}</a> : null}
+              <a className="button" href="#contact">{ui.contactMe[locale]}</a>
             </div>
           </div>
-
-          <div className="portrait-stage">
-            <div className="coordinate coordinate-top">36.8065° N / 10.1815° E</div>
-            <div className="portrait-frame">
-              <Image src={profileImageSrc} alt={copy.portrait} fill priority sizes="(max-width: 900px) 90vw, 460px" />
-              <div className="portrait-overlay" />
-            </div>
-            <div className="portrait-line portrait-line-one" />
-            <div className="portrait-line portrait-line-two" />
-            <div className="portrait-node node-one" />
-            <div className="portrait-node node-two" />
-            <div className="portrait-note note-one"><span>5</span>{copy.experienceLabel}</div>
-            <div className="portrait-note note-two"><span>→</span>data / systems</div>
-            <div className="portrait-caption">IMAGE / 001<br /><span>PROFILE_SIGNAL</span></div>
+          <div className="portrait">
+            <Image src={`${basePath}/profile-editorial.jpg`} alt={ui.portrait[locale]} width={400} height={400} priority />
           </div>
         </section>
 
-        <section id="about" className="editorial-section">
-          <SectionMarker number="01" label={content.nav.about} />
-          <div className="section-intro-grid">
-            <h2>{content.about.title}<span>—</span><br />{language === "en" ? "beyond the CV" : "au-delà du CV"}</h2>
-            <div>
-              <p className="lead-copy">{content.about.intro}</p>
-              <div className="signal-list">{content.about.bullets.map((bullet, index) => <div key={bullet}><span>0{index + 1}</span><p>{bullet}</p></div>)}</div>
-            </div>
-          </div>
-        </section>
+        <dl className="key-figures" aria-label={ui.keyFigures[locale]}>
+          {keyFigures.map((figure) => <div key={figure.label.en}><dt>{figure.label[locale]}</dt><dd>{figure.value[locale]}</dd></div>)}
+        </dl>
 
-        <section id="experience" className="editorial-section">
-          <SectionMarker number="02" label={content.nav.experience} />
-          <div className="experience-header">
-            <h2>{content.experienceTitle}</h2>
-            <p>{language === "en" ? "A timeline of work across public data, BI, accessibility, and intelligent workflows." : "Une trajectoire entre données publiques, BI, accessibilité et workflows intelligents."}</p>
-          </div>
-          <div className="timeline">
-            {content.experience.map((item, index) => (
-              <article className="timeline-row" key={`${item.company}-${item.period}`}>
-                <div className="timeline-axis"><span>0{index + 1}</span><i /></div>
-                <div className="timeline-date">{item.period}<br /><span>{item.location}</span></div>
-                <div className="timeline-content">
-                  <h3>{item.title}</h3><p className="timeline-company">{item.company}</p>
-                  <ul>{item.summary.slice(0, 3).map((entry) => <li key={entry}>{entry}</li>)}</ul>
-                  <div className="case-study-tags">{item.technologies.map((tech) => <Tag key={tech}>{tech}</Tag>)}</div>
-                </div>
+        <section id="projects">
+          <h2>{sections.projects[locale]}</h2>
+          {caseStudies.map((study) => <CaseStudyArticle key={study.id} study={study} locale={locale} />)}
+          <h3 className="sub-heading">{ui.otherProjects[locale]}</h3>
+          <div className="small-projects">
+            {smallProjects.map((project) => (
+              <article key={project.name.en}>
+                <h4>{project.name[locale]}</h4>
+                <p className="context">{project.context[locale]}</p>
+                <p>{project.description[locale]}</p>
+                <Tags items={project.technologies} locale={locale} />
+                <MoreScreenshots figures={project.figures} locale={locale} label={ui.onlyScreenshots} />
               </article>
             ))}
           </div>
         </section>
 
-        <section id="projects" className="editorial-section project-section">
-          <SectionMarker number="03" label={content.nav.projects} />
-          <div className="experience-header">
-            <h2>{content.projectsTitle}<span>.</span></h2>
-            <p>{language === "en" ? "Selected work, presented as systems and outcomes rather than job descriptions." : "Une sélection de réalisations présentées comme des systèmes et des résultats, pas comme des fiches de poste."}</p>
-          </div>
-          <div className="project-filters" role="group" aria-label={language === "en" ? "Filter projects" : "Filtrer les projets"}>
-            <button type="button" className={projectFilter === "all" ? "active" : ""} onClick={() => setProjectFilter("all")}>{copy.allProjects}</button>
-            {projectCategories.map((category) => <button type="button" className={projectFilter === category ? "active" : ""} key={category} onClick={() => setProjectFilter(category)}>{category}</button>)}
-          </div>
-          <div className="project-grid">
-            {visibleProjects.map((project, index) => <ProjectCaseStudy key={project.name} project={project} index={index} labels={copy.labels} assets={project.assetKey ? projectAssets[project.assetKey] : undefined} language={language} basePath={basePath} onOpen={() => setSelectedProject(project)} />)}
-          </div>
-        </section>
-
-        {selectedProject ? (
-          <div className="project-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}>
-            <article className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-              <button type="button" className="project-modal-close" onClick={() => setSelectedProject(null)} aria-label={copy.closeDetails}>×</button>
-              <div className={`project-modal-visual ${selectedProject.image ? "has-image" : ""}`}>
-                {selectedAssets?.hero ? <Image src={`${basePath}${selectedAssets.hero.src}`} alt={selectedAssets.hero.alt[language]} fill sizes="(max-width: 800px) 100vw, 700px" /> : <div className="project-modal-data-visual"><span>DATA</span><i /><i /><i /><i /></div>}
-              </div>
-              <div className="project-modal-body">
-                <span className="micro-label">{selectedProject.category ?? "Project"}</span>
-                <h2 id="project-modal-title">{selectedProject.name}</h2>
-                <p className="project-modal-context">{selectedProject.context}</p>
-                <p className="project-modal-description">{selectedProject.description}</p>
-                <div className="project-modal-columns">
-                  <div><span className="micro-label">01</span><strong>{copy.labels.approach}</strong><ul>{selectedProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul></div>
-                  <div><span className="micro-label">02</span><strong>{copy.labels.technology}</strong><div className="case-study-tags">{selectedProject.technologies.map((tech) => <Tag key={tech}>{tech}</Tag>)}</div></div>
-                </div>
-                <div className="project-modal-actions">
-                  {selectedProject.repoUrl ? <a className="button button-primary" href={selectedProject.repoUrl} target="_blank" rel="noreferrer"><GithubIcon /> View on GitHub</a> : null}
-                  {selectedProject.liveUrl ? <a className="button button-quiet" href={selectedProject.liveUrl} target="_blank" rel="noreferrer">{copy.liveProject} <ExternalIcon /></a> : null}
-                  {selectedProject.sourceUrl && selectedProject.sourceUrl !== selectedProject.liveUrl ? <a className="button button-quiet" href={selectedProject.sourceUrl} target="_blank" rel="noreferrer">{copy.source} <ExternalIcon /></a> : null}
-                </div>
-                {selectedAssets?.gallery.length ? (
-                  <div className="project-gallery">
-                    {selectedAssets.gallery.map((asset) => (
-                      <figure key={asset.src}>
-                        <Image src={`${basePath}${asset.src}`} alt={asset.alt[language]} width={1200} height={700} loading="lazy" />
-                        {asset.caption ? <figcaption>{asset.caption[language]}</figcaption> : null}
-                      </figure>
-                    ))}
-                  </div>
-                ) : null}
+        <section id="experience">
+          <h2>{sections.experience[locale]}</h2>
+          {experience.map((job) => (
+            <article className="job" key={job.company}>
+              <p className="job-period">{job.period[locale]}{job.location ? <span>{job.location[locale]}</span> : null}</p>
+              <div>
+                <h3>{job.title ? job.title[locale] : job.company}</h3>
+                {job.title ? <p className="context">{job.company}</p> : null}
+                {job.points.length ? <ul className="points">{job.points.map((point) => <li key={point.en}>{point[locale]}</li>)}</ul> : null}
+                {job.link ? <p><ExternalLink href={job.link.url} locale={locale} className="text-link">{job.link.label[locale]}</ExternalLink></p> : null}
+                {job.technologies.length ? <Tags items={job.technologies} locale={locale} /> : null}
               </div>
             </article>
-          </div>
-        ) : null}
+          ))}
+        </section>
 
-        <section id="data" className="editorial-section data-section">
-          <SectionMarker number="04" label={language === "en" ? "Data perspective" : "Perspective data"} />
-          <div className="data-perspective-head">
-            <div><h2>{content.dataPerspective.title}<span>.</span></h2><p>{content.dataPerspective.intro}</p></div>
-            <div className="data-stamp">DATA → INSIGHT<br /><span>INSIGHT → IMPACT</span></div>
-          </div>
-          <div className="process-flow">
-            {content.dataPerspective.steps.map((step, index) => <div className="process-step" key={step.label}><span>0{index + 1}</span><strong>{step.label}</strong><p>{step.detail}</p>{index < content.dataPerspective.steps.length - 1 ? <i>→</i> : null}</div>)}
-          </div>
-          <div className="ecosystem-block">
-            <div className="ecosystem-copy"><h3>{copy.ecosystemTitle}</h3><p>{copy.ecosystemIntro}</p><span className="micro-label">RELATIONSHIP_MAP / LIVE_DATA</span></div>
-            <div className="ecosystem-map" role="img" aria-label={copy.ecosystemTitle}>
-              <div className="ecosystem-core">Dhia<br /><span>system</span></div>
-              {ecosystem.map((item, index) => <div key={item.label} className={`ecosystem-node ecosystem-node-${index + 1}`}><span className="node-dot" /><strong>{item.label}</strong><small>{item.type}</small></div>)}
-              <div className="ecosystem-orbit orbit-one" /><div className="ecosystem-orbit orbit-two" />
+        <section id="skills">
+          <h2>{sections.skills[locale]}</h2>
+          <dl className="skills">
+            {skills.map((group) => <div key={group.label.en}><dt>{group.label[locale]}</dt><dd>{group.items[locale]}</dd></div>)}
+          </dl>
+        </section>
+
+        <section id="education">
+          <h2>{sections.education[locale]}</h2>
+          <div className="education">
+            <div>
+              {education.map((item) => (
+                <article key={item.period}><p className="job-period">{item.period}</p><h3>{item.degree[locale]}</h3><p>{item.school[locale]}</p></article>
+              ))}
             </div>
-          </div>
-        </section>
-
-        <section className="editorial-section proof-section">
-          <div className="proof-cell"><strong>3000+</strong><span>{language === "en" ? "datasets processed" : "jeux de données traités"}</span></div>
-          <div className="proof-cell"><strong>80+</strong><span>{language === "en" ? "public sources" : "sources publiques"}</span></div>
-          <div className="proof-cell"><strong>500+</strong><span>{language === "en" ? "public websites evaluated" : "sites publics évalués"}</span></div>
-          <div className="proof-cell"><strong>70%</strong><span>{language === "en" ? "reporting time reduced" : "de temps de reporting réduit"}</span></div>
-        </section>
-
-        <section id="contact" className="contact-section">
-          <SectionMarker number="05" label={content.nav.contact} />
-          <div className="contact-grid">
-            <div><p className="hero-kicker">OPEN CHANNEL / 2026</p><h2>{content.contact.heading}</h2><p>{content.contact.description}</p><a className="button button-primary" href={`mailto:${contactInfo.email}`}>{content.hero.primaryCta} <span>↗</span></a></div>
-            <div className="contact-details">
-              <a href={`mailto:${contactInfo.email}`}><span>{content.contact.email}</span>{contactInfo.email}</a>
-              <a href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}><span>{content.contact.phone}</span>{contactInfo.phone}</a>
-              <a href={contactInfo.linkedin} target="_blank" rel="noreferrer"><span>{content.contact.linkedin}</span>/dhiabencheikh ↗</a>
-              <div><span>{content.contact.location}</span>{contactInfo.location}</div>
+            <div>
+              <h3>{sections.certification[locale]}</h3>
+              {certifications.map((item) => <p key={item.name.en}>{item.name[locale]}, {item.issuer}, {item.year}</p>)}
+              <h3>{sections.languages[locale]}</h3>
+              <dl className="languages">{languages.map((item) => <div key={item.name.en}><dt>{item.name[locale]}</dt><dd>{item.level[locale]}</dd></div>)}</dl>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer"><span>DB<span className="footer-dot">·</span> / SOFTWARE + DATA</span><span>© 2026 Dhia Ben Cheikh</span><a href="#top">BACK TO TOP ↑</a></footer>
+      <footer id="contact">
+        <div className="contact">
+          <div><h2>{sections.contact[locale]}</h2><p>{sections.contactText[locale]}</p></div>
+          <dl>
+            <div><dt>{ui.email[locale]}</dt><dd><a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><ExternalLink href={contactInfo.linkedin} locale={locale}>dhiabencheikh</ExternalLink></dd></div>
+            <div><dt>GitHub</dt><dd><ExternalLink href={contactInfo.github} locale={locale}>dhiabench</ExternalLink></dd></div>
+            <div><dt>{ui.location[locale]}</dt><dd>{contactInfo.location[locale]}</dd></div>
+          </dl>
+          <a className="to-top" href="#top">{ui.top[locale]} <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
     </div>
   );
 }
